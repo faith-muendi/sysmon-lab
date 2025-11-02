@@ -1,0 +1,19 @@
+title: PowerShell launched from Explorer.exe
+id: 12345678-90ab-cdef-1234-567890abcdef
+status: experimental
+description: Detect suspicious PowerShell spawned from Explorer.exe
+logsource:
+  product: windows
+  service: sysmon
+detection:
+  selection:
+    EventID: 3
+    Image|endswith: '\powershell.exe'
+    ParentImage|endswith: '\explorer.exe'
+  condition: selection
+fields:
+  - Image
+  - ParentImage
+falsepositives:
+  - Legitimate admin activity
+level: high

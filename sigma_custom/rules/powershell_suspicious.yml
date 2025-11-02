@@ -1,0 +1,27 @@
+title: Suspicious PowerShell Execution (Sysmon ProcessCreate)
+id: 2b5a1d3e-fa6b-4d3e-9a1f-000000000001
+status: experimental
+description: Detect PowerShell process creation recorded in Sysmon EventID 1. Flag common suspicious PowerShell command-line indicators.
+author: Faith Muendi
+logsource:
+  product: windows
+  service: sysmon
+detection:
+  selection_powerhsell:
+    EventID: 1
+    Image|endswith: '\powershell.exe'
+  selection_cmdline_keywords:
+    EventID: 1
+    CommandLine|contains:
+      - '-EncodedCommand'
+      - '-e'
+      - 'IEX'
+      - 'FromBase64String'
+      - 'Invoke-WebRequest'
+  condition: selection_powerhsell or selection_cmdline_keywords
+falsepositives:
+  - normal interactive use by administrators
+level: medium
+tags:
+  - attack.execution
+  - attack.t1059.001

@@ -1,0 +1,11 @@
+<!-- Minimal Sysmon config example -->
+<Sysmon schemaversion="4.30">
+  <EventFiltering>
+    <!-- Log process create events -->
+    <ProcessCreate onmatch="include"/>
+    <!-- Log network connections -->
+    <NetworkConnect onmatch="include"/>
+    <!-- Log file creation time changes -->
+    <FileCreateTime onmatch="include"/>
+  </EventFiltering>
+</Sysmon>

@@ -1,0 +1,5 @@
+TimeCreated,EventID,Image,Details
+2025-10-01T12:00:00Z,1,C:\Windows\System32\services.exe,Service started
+2025-10-01T12:01:05Z,3,C:\Windows\System32\notepad.exe,Process Create
+2025-10-01T12:02:10Z,3,C:\Windows\System32\cmd.exe,Process Create
+2025-10-01T12:03:00Z,11,C:\Windows\System32\svchost.exe,FileCreate
